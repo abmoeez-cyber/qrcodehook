@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRHOOK | Premium Dynamic QR Code SaaS Studio</title>
+  <meta name="description" content="Generate dynamic QR codes with real-time analytics, custom branding, vector logo embedding, and premium designer templates. QRHOOK is the ultimate tool for modern business growth.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Favicon using the Premium Square QR Symbol -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;defs&gt;&lt;linearGradient id='f-grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'&gt;&lt;stop offset='0%25' stop-color='%234FACFE'/;&gt;&lt;stop offset='100%25' stop-color='%2300F2FE'/;&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width='100%25' height='100%25' fill='%23050816'/;&gt;&lt;rect x='12' y='12' width='26' height='26' fill='none' stroke='url(%23f-grad)' stroke-width='5'/;&gt;&lt;rect x='21' y='21' width='8' height='8' fill='url(%23f-grad)'/;&gt;&lt;rect x='62' y='12' width='26' height='26' fill='none' stroke='url(%23f-grad)' stroke-width='5'/;&gt;&lt;rect x='71' y='21' width='8' height='8' fill='url(%23f-grad)'/;&gt;&lt;rect x='12' y='62' width='26' height='26' fill='none' stroke='url(%23f-grad)' stroke-width='5'/;&gt;&lt;rect x='21' y='71' width='8' height='8' fill='url(%23f-grad)'/;&gt;&lt;rect x='62' y='62' width='26' height='6' fill='url(%23f-grad)'/;&gt;&lt;rect x='82' y='68' width='6' height='12' fill='url(%23f-grad)'/;&gt;&lt;rect x='70' y='80' width='18' height='8' fill='url(%23f-grad)'/;&gt;&lt;rect x='47' y='21' width='6' height='6' fill='url(%23f-grad)' opacity='0.8'/;&gt;&lt;rect x='47' y='47' width='6' height='6' fill='url(%23f-grad)'/;&gt;&lt;rect x='21' y='47' width='6' height='6' fill='url(%23f-grad)' opacity='0.8'/;&gt;&lt;rect x='71' y='47' width='6' height='6' fill='url(%23f-grad)' opacity='0.6'/;&gt;&lt;rect x='47' y='71' width='6' height='6' fill='url(%23f-grad)' opacity='0.9'/;&gt;&lt;/svg&gt;">
+  <!-- Include qrcode-generator via CDN for generating raw QR matrices -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <!-- Supabase client JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <!-- Custom Premium Square QR Symbol (Replaced completely) -->
+          <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4FACFE" />
+                <stop offset="100%" stop-color="#00F2FE" />
+              </linearGradient>
+              <!-- Grid pattern for background detail -->
+              <pattern id="logo-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(79, 172, 254, 0.08)" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+            
+            <!-- Subtle Grid Background -->
+            <rect width="100%" height="100%" fill="url(#logo-grid)" rx="6" />
+            
+            <!-- Outer Square Bounding Frame -->
+            <rect x="4" y="4" width="92" height="92" rx="4" fill="none" stroke="rgba(79, 172, 254, 0.15)" stroke-width="2" />
+            
+            <!-- Top-Left Finder Pattern -->
+            <rect x="12" y="12" width="26" height="26" fill="none" stroke="url(#logo-grad)" stroke-width="5" />
+            <rect x="21" y="21" width="8" height="8" fill="url(#logo-grad)" />
+            
+            <!-- Top-Right Finder Pattern -->
+            <rect x="62" y="12" width="26" height="26" fill="none" stroke="url(#logo-grad)" stroke-width="5" />
+            <rect x="71" y="21" width="8" height="8" fill="url(#logo-grad)" />
+            
+            <!-- Bottom-Left Finder Pattern -->
+            <rect x="12" y="62" width="26" height="26" fill="none" stroke="url(#logo-grad)" stroke-width="5" />
+            <rect x="21" y="71" width="8" height="8" fill="url(#logo-grad)" />
+            
+            <!-- Modular Pixel Blocks in Center & Bottom-Right (Q & Hook profile) -->
+            <rect x="47" y="21" width="6" height="6" fill="url(#logo-grad)" opacity="0.8" />
+            <rect x="47" y="47" width="6" height="6" fill="url(#logo-grad)" />
+            <rect x="21" y="47" width="6" height="6" fill="url(#logo-grad)" opacity="0.8" />
+            <rect x="71" y="47" width="6" height="6" fill="url(#logo-grad)" opacity="0.6" />
+            
+            <rect x="62" y="62" width="26" height="6" fill="url(#logo-grad)" />
+            <rect x="82" y="68" width="6" height="12" fill="url(#logo-grad)" />
+            <rect x="70" y="80" width="18" height="8" fill="url(#logo-grad)" />
+            <rect x="62" y="74" width="8" height="14" fill="url(#logo-grad)" opacity="0.5" />
+            
+            <rect x="47" y="71" width="6" height="6" fill="url(#logo-grad)" opacity="0.9" />
+            <rect x="71" y="71" width="5" height="5" fill="none" stroke="url(#logo-grad)" stroke-width="1.5" />
+          </svg>
+        </div>
+        QRHOOK
+      </a>
+
+      <!-- Menu Navigation -->
+      <nav id="nav-menu">
+        <a href="#features">Features</a>
+        <a href="#builder-studio">Builder</a>
+        <a href="#templates">Templates</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#api">API</a>
+        <div class="auth-buttons" id="header-auth-buttons">
+          <button class="btn btn-text" id="btn-login">Login</button>
+          <button class="btn btn-primary" id="btn-signup">Sign Up</button>
+        </div>
+        <!-- Profile Menu Dropdown (Initially Hidden) -->
+        <div class="profile-menu-container" id="header-profile-menu" style="display: none;">
+          <button class="btn btn-secondary profile-trigger" id="profile-menu-trigger">
+            <span class="user-avatar">👤</span>
+            <span id="profile-display-name">User Account</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown-list">
+            <div class="dropdown-header">
+              <div class="dropdown-email" id="dropdown-user-email">user@example.com</div>
+              <div class="dropdown-role-badge" id="dropdown-user-role">User Tier</div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <!-- Usage Quota Progress Widget -->
+            <div class="dropdown-quota-widget" id="dropdown-user-quota-widget">
+              <div class="quota-label-row">
+                <span>QRs Generated</span>
+                <span id="dropdown-quota-fraction">0 / 20</span>
+              </div>
+              <div class="quota-progress-bg">
+                <div class="quota-progress-bar" id="dropdown-quota-progress" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="dropdown-divider" id="dropdown-quota-divider"></div>
+            <a href="#builder-studio" class="dropdown-item">🎨 Builder Studio</a>
+            <a href="#builder-studio" class="dropdown-item" id="dropdown-link-projects">📁 My Campaigns</a>
+            <a href="#templates" class="dropdown-item">🌟 Premium Templates</a>
+            <a href="#analytics" class="dropdown-item" id="dropdown-link-analytics">📈 Live Analytics</a>
+            <a href="#admin-panel-section" class="dropdown-item" id="dropdown-link-admin" style="display: none; color: var(--accent-sec); font-weight: bold;">🔑 Admin Dashboard</a>
+            <a href="#" class="dropdown-item" id="btn-open-settings">⚙️ Supabase Config</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item logout" id="btn-logout">🚪 Logout</a>
+          </div>
+        </div>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-toggle" aria-label="Toggle Navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-tag">
+      <div class="dot"></div> Introducing QRHOOK 2.0
+    </div>
+    <h1>Create Smarter QR Codes<br>for Your Business</h1>
+    <p class="lead">Generate dynamic QR codes with real-time analytics, tracking, custom branding, logo embedding, and premium designer templates.</p>
+    
+    <div class="hero-actions">
+      <a href="#builder-studio" class="btn btn-primary">Create QR Code</a>
+      <button class="btn btn-secondary" id="watch-demo-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        Watch Demo
+      </button>
+    </div>
+
+    <!-- Interactive Hero Visual -->
+    <div class="hero-visual-container" id="hero-interactive-qr">
+      <div class="hero-visual">
+        <div class="hero-qr-card">
+          <div class="scan-beam"></div>
+          <!-- Vector QR Code Preview -->
+          <svg class="hero-qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="qr-hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4FACFE" />
+                <stop offset="100%" stop-color="#00F2FE" />
+              </linearGradient>
+            </defs>
+            <!-- Finder Patterns -->
+            <rect x="5" y="5" width="25" height="25" rx="4" fill="none" stroke="url(#qr-hero-grad)" stroke-width="4" />
+            <rect x="11" y="11" width="13" height="13" rx="2" fill="url(#qr-hero-grad)" />
+            <rect x="70" y="5" width="25" height="25" rx="4" fill="none" stroke="url(#qr-hero-grad)" stroke-width="4" />
+            <rect x="76" y="11" width="13" height="13" rx="2" fill="url(#qr-hero-grad)" />
+            <rect x="5" y="70" width="25" height="25" rx="4" fill="none" stroke="url(#qr-hero-grad)" stroke-width="4" />
+            <rect x="11" y="76" width="13" height="13" rx="2" fill="url(#qr-hero-grad)" />
+            
+            <!-- Timing patterns and modules -->
+            <circle cx="40" cy="10" r="2.5" fill="url(#qr-hero-grad)" />
+            <circle cx="50" cy="10" r="2.5" fill="url(#qr-hero-grad)" />
+            <circle cx="60" cy="10" r="2.5" fill="url(#qr-hero-grad)" />
+            <circle cx="10" cy="40" r="2.5" fill="url(#qr-hero-grad)" />
+            <circle cx="10" cy="50" r="2.5" fill="url(#qr-hero-grad)" />
+            <circle cx="10" cy="60" r="2.5" fill="url(#qr-hero-grad)" />
+            
+            <rect x="35" y="25" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="45" y="25" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="55" y="25" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="35" y="35" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="55" y="35" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            
+            <circle cx="45" cy="45" r="4.5" fill="url(#qr-hero-grad)" />
+            <circle cx="45" cy="55" r="3.5" fill="url(#qr-hero-grad)" />
+            <rect x="35" y="65" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            
+            <rect x="70" y="35" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="80" y="35" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="75" y="45" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="85" y="45" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <circle cx="72" cy="58" r="3" fill="url(#qr-hero-grad)" />
+            <circle cx="82" cy="58" r="3" fill="url(#qr-hero-grad)" />
+            
+            <rect x="35" y="75" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="45" y="75" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="55" y="75" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="35" y="85" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            <rect x="50" y="85" width="6" height="6" rx="1.5" fill="url(#qr-hero-grad)" />
+            
+            <rect x="70" y="70" width="8" height="8" rx="2" fill="none" stroke="url(#qr-hero-grad)" stroke-width="2.5" />
+            <rect x="72.5" y="72.5" width="3" height="3" rx="1" fill="url(#qr-hero-grad)" />
+            <circle cx="85" cy="72" r="2.5" fill="url(#qr-hero-grad)" />
+            <circle cx="72" cy="85" r="2.5" fill="url(#qr-hero-grad)" />
+            <rect x="80" y="80" width="10" height="10" rx="2.5" fill="url(#qr-hero-grad)" />
+            
+            <!-- Central Hook Element Embedded -->
+            <path d="M 46 46 A 4 4 0 0 1 54 46 L 54 50 A 2 2 0 0 1 50 52 L 50 50 L 48 50 L 48 52 A 4 4 0 0 0 56 50 L 56 46 A 6 6 0 0 0 44 46 Z" fill="#FFFFFF" />
+          </svg>
+          <div class="hero-qr-info">
+            <div class="signal"></div>
+            <span>Scan to preview studio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+      <div class="counter-card">
+        <div class="counter-num" data-target="10000">0</div>
+        <div class="counter-lbl">Active Businesses</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-num" data-target="3000000" data-suffix="+">0</div>
+        <div class="counter-lbl">Dynamic Scans</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-num" data-target="150">0</div>
+        <div class="counter-lbl">Countries Supported</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-num" data-target="99.9" data-decimals="1" data-suffix="%">0</div>
+        <div class="counter-lbl">Platform Uptime</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR Builder Studio Section -->
+  <section class="section" id="builder-studio">
+    <div class="section-header">
+      <h2>QR Builder Studio</h2>
+      <p>Configure dynamic content, shapes, branding colors, and embed logos directly into your matrix with live visual response.</p>
+    </div>
+
+    <div class="builder-studio-grid">
+      <!-- Controls Column -->
+      <div class="builder-controls">
+        
+        <!-- My Campaigns Library (Only for authenticated users) -->
+        <div class="control-group glow-card collapsed" id="group-saved-projects" style="display: none;">
+          <div class="control-group-title" id="title-saved-projects">My Saved Campaigns (0)</div>
+          <div class="control-group-content">
+            <div class="projects-list-deck" id="saved-projects-deck">
+              <!-- Dynamically populated -->
+              <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem;">No saved projects yet. Create and save a QR to store it here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Content Inputs -->
+        <div class="control-group glow-card" id="group-content">
+          <div class="control-group-title">1. Content Type</div>
+          <div class="control-group-content">
+            <div class="type-grid">
+              <button class="type-btn active" data-type="url" title="Link to Webpage">
+                <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+                <span>URL</span>
+              </button>
+              <button class="type-btn" data-type="text" title="Plain Text">
+                <svg viewBox="0 0 24 24"><path d="M21 11.01L3 11v2h18zM3 16h12v2H3zm18-10H3v2h18z"/></svg>
+                <span>Text</span>
+              </button>
+              <button class="type-btn" data-type="email" title="Compose Email">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>Email</span>
+              </button>
+              <button class="type-btn" data-type="phone" title="Make Phone Call">
+                <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.045 15.045 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1A11.36 11.36 0 018.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.58c0-.56-.45-1-1-1z"/></svg>
+                <span>Phone</span>
+              </button>
+              <button class="type-btn" data-type="sms" title="Send SMS">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg>
+                <span>SMS</span>
+              </button>
+              <button class="type-btn" data-type="whatsapp" title="WhatsApp Message">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.817 9.817 0 0012.04 2zm5.72 13.91c-.24.69-1.42 1.26-1.97 1.3-1.63.15-3.41-.6-5.83-3.01-2.42-2.41-3.18-4.2-3.03-5.83.05-.56.62-1.73 1.3-1.97.23-.08.46-.08.62-.08.15 0 .31 0 .46.08.15.08.39.23.46.46.15.39.69 1.69.77 1.85.08.15.08.31 0 .46-.08.15-.15.31-.31.46-.15.15-.31.39-.46.54-.15.15-.08.39.08.62 1 1.62 2.15 2.77 3.77 3.77.23.15.46.08.62-.08.15-.15.54-.62.69-.85.15-.23.31-.15.54-.08.23.08 1.46.69 1.69.85.23.08.39.23.46.31.08.15.08.46-.16.85z"/></svg>
+                <span>WhatsApp</span>
+              </button>
+              <button class="type-btn" data-type="wifi" title="Local WiFi Network">
+                <svg viewBox="0 0 24 24"><path d="M12 21l-8.2-10.3c3.7-3.7 9.3-3.7 13 0L12 21zm-4.7-6.2l4.7 5.9 4.7-5.9c-2-2-5.1-2-7.1 0zM12 2C6.4 2 1.7 5.4.1 10.3l2.2.9C3.6 6.8 7.5 4 12 4s8.4 2.8 9.7 7.2l2.2-.9C22.3 5.4 17.6 2 12 2z"/></svg>
+                <span>WiFi</span>
+              </button>
+              <button class="type-btn" data-type="vcard" title="Contact Card">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.5c0-1.99 4-3 6-3s6 1.01 6 3V18z"/></svg>
+                <span>vCard</span>
+              </button>
+              <button class="type-btn" data-type="maps" title="Google Maps Location">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>Maps</span>
+              </button>
+              <button class="type-btn" data-type="pdf" title="Upload or Link PDF">
+                <svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3.5h-3v1.5h2.5V10H17v3h-1.5V7h5v1.5zM9 8.5H10V10H9V8.5zm5 1.5h1v1.5h-1V10zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z"/></svg>
+                <span>PDF</span>
+              </button>
+              <button class="type-btn" data-type="app" title="App Downloads Links">
+                <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                <span>App Link</span>
+              </button>
+              <button class="type-btn" data-type="social" title="Social Profiles Bundle">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                <span>Socials</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Input Fields Area -->
+            <div id="dynamic-inputs-container">
+              <!-- Default URL Input -->
+              <div class="input-wrapper input-type-fields" id="fields-url">
+                <label for="input-url">Target URL</label>
+                <input type="url" class="form-input" id="input-url" placeholder="https://example.com/your-target-page" value="https://qrhook.io/studio">
+              </div>
+
+              <!-- Text Input -->
+              <div class="input-wrapper input-type-fields" id="fields-text" style="display: none;">
+                <label for="input-text">Raw Text Content</label>
+                <textarea class="form-input" id="input-text" placeholder="Type text here to encode directly in the QR code..."></textarea>
+              </div>
+
+              <!-- Email Input -->
+              <div class="input-wrapper input-type-fields" id="fields-email" style="display: none;">
+                <div class="input-wrapper">
+                  <label for="input-email-to">To</label>
+                  <input type="email" class="form-input" id="input-email-to" placeholder="recipient@example.com">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-email-subject">Subject</label>
+                  <input type="text" class="form-input" id="input-email-subject" placeholder="Feedback or Inquiry">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-email-body">Message Body</label>
+                  <textarea class="form-input" id="input-email-body" placeholder="Write your mail content..."></textarea>
+                </div>
+              </div>
+
+              <!-- Phone Input -->
+              <div class="input-wrapper input-type-fields" id="fields-phone" style="display: none;">
+                <label for="input-phone">Phone Number</label>
+                <input type="tel" class="form-input" id="input-phone" placeholder="+1 (555) 000-0000">
+              </div>
+
+              <!-- SMS Input -->
+              <div class="input-wrapper input-type-fields" id="fields-sms" style="display: none;">
+                <div class="input-wrapper">
+                  <label for="input-sms-phone">Phone Number</label>
+                  <input type="tel" class="form-input" id="input-sms-phone" placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-sms-msg">Message</label>
+                  <textarea class="form-input" id="input-sms-msg" placeholder="Type the SMS content here..."></textarea>
+                </div>
+              </div>
+
+              <!-- WhatsApp Input -->
+              <div class="input-wrapper input-type-fields" id="fields-whatsapp" style="display: none;">
+                <div class="input-wrapper">
+                  <label for="input-wa-phone">Phone Number (with country code)</label>
+                  <input type="tel" class="form-input" id="input-wa-phone" placeholder="15551234567">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-wa-msg">Pre-filled Message</label>
+                  <textarea class="form-input" id="input-wa-msg" placeholder="Hello QRHOOK Support!"></textarea>
+                </div>
+              </div>
+
+              <!-- WiFi Input -->
+              <div class="input-wrapper input-type-fields" id="fields-wifi" style="display: none;">
+                <div class="input-wrapper">
+                  <label for="input-wifi-ssid">Network SSID (Name)</label>
+                  <input type="text" class="form-input" id="input-wifi-ssid" placeholder="MyHomeNetwork">
+                </div>
+                <div class="input-row">
+                  <div class="input-wrapper">
+                    <label for="input-wifi-pass">Password</label>
+                    <input type="password" class="form-input" id="input-wifi-pass" placeholder="••••••••">
+                  </div>
+                  <div class="input-wrapper">
+                    <label for="input-wifi-type">Security Type</label>
+                    <select class="form-input" id="input-wifi-type">
+                      <option value="WPA">WPA/WPA2</option>
+                      <option value="WEP">WEP</option>
+                      <option value="nopass">Unsecured (Open)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- vCard Contact Card -->
+              <div class="input-wrapper input-type-fields" id="fields-vcard" style="display: none;">
+                <div class="input-row">
+                  <div class="input-wrapper">
+                    <label for="input-vcard-first">First Name</label>
+                    <input type="text" class="form-input" id="input-vcard-first" placeholder="John">
+                  </div>
+                  <div class="input-wrapper">
+                    <label for="input-vcard-last">Last Name</label>
+                    <input type="text" class="form-input" id="input-vcard-last" placeholder="Doe">
+                  </div>
+                </div>
+                <div class="input-row">
+                  <div class="input-wrapper">
+                    <label for="input-vcard-phone">Mobile Phone</label>
+                    <input type="tel" class="form-input" id="input-vcard-phone" placeholder="+15551234567">
+                  </div>
+                  <div class="input-wrapper">
+                    <label for="input-vcard-email">Work Email</label>
+                    <input type="email" class="form-input" id="input-vcard-email" placeholder="john.doe@company.com">
+                  </div>
+                </div>
+                <div class="input-row">
+                  <div class="input-wrapper">
+                    <label for="input-vcard-company">Company</label>
+                    <input type="text" class="form-input" id="input-vcard-company" placeholder="Acme Inc.">
+                  </div>
+                  <div class="input-wrapper">
+                    <label for="input-vcard-title">Job Title</label>
+                    <input type="text" class="form-input" id="input-vcard-title" placeholder="Lead Engineer">
+                  </div>
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-vcard-url">Website</label>
+                  <input type="url" class="form-input" id="input-vcard-url" placeholder="https://acme.com">
+                </div>
+              </div>
+
+              <!-- Google Maps Input -->
+              <div class="input-wrapper input-type-fields" id="fields-maps" style="display: none;">
+                <div class="input-row">
+                  <div class="input-wrapper">
+                    <label for="input-maps-lat">Latitude</label>
+                    <input type="text" class="form-input" id="input-maps-lat" placeholder="37.7749" value="37.7749">
+                  </div>
+                  <div class="input-wrapper">
+                    <label for="input-maps-lng">Longitude</label>
+                    <input type="text" class="form-input" id="input-maps-lng" placeholder="-122.4194" value="-122.4194">
+                  </div>
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-maps-search">Search Address Location (Optional)</label>
+                  <input type="text" class="form-input" id="input-maps-search" placeholder="Eiffel Tower, Paris">
+                </div>
+              </div>
+
+              <!-- PDF Link -->
+              <div class="input-wrapper input-type-fields" id="fields-pdf" style="display: none;">
+                <label for="input-pdf-url">PDF File URL</label>
+                <input type="url" class="form-input" id="input-pdf-url" placeholder="https://example.com/files/restaurant-menu.pdf">
+              </div>
+
+              <!-- App Download Link -->
+              <div class="input-wrapper input-type-fields" id="fields-app" style="display: none;">
+                <div class="input-wrapper">
+                  <label for="input-app-store">iOS App Store Link</label>
+                  <input type="url" class="form-input" id="input-app-store" placeholder="https://apps.apple.com/app/your-app">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-app-play">Google Play Store Link</label>
+                  <input type="url" class="form-input" id="input-app-play" placeholder="https://play.google.com/store/apps/details?id=...">
+                </div>
+              </div>
+
+              <!-- Social links bundle -->
+              <div class="input-wrapper input-type-fields" id="fields-social" style="display: none;">
+                <div class="input-wrapper">
+                  <label for="input-social-ig">Instagram Username</label>
+                  <input type="text" class="form-input" id="input-social-ig" placeholder="@username">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-social-tw">X (Twitter) Username</label>
+                  <input type="text" class="form-input" id="input-social-tw" placeholder="@username">
+                </div>
+                <div class="input-wrapper">
+                  <label for="input-social-yt">YouTube Channel URL</label>
+                  <input type="url" class="form-input" id="input-social-yt" placeholder="https://youtube.com/c/yourchannel">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. QR Pattern Design Styles -->
+        <div class="control-group glow-card" id="group-design">
+          <div class="control-group-title">2. Pattern & eye shapes</div>
+          <div class="control-group-content">
+            
+            <!-- Module Shapes -->
+            <div class="input-wrapper">
+              <label>Module Pattern Style</label>
+              <div class="option-grid" id="pattern-shapes-container">
+                <div class="option-card active" data-shape="square">
+                  <div class="option-visual-shape shape-square"></div>
+                  <span>Square</span>
+                </div>
+                <div class="option-card" data-shape="rounded">
+                  <div class="option-visual-shape shape-rounded"></div>
+                  <span>Rounded</span>
+                </div>
+                <div class="option-card" data-shape="circle">
+                  <div class="option-visual-shape shape-circle"></div>
+                  <span>Circle</span>
+                </div>
+                <div class="option-card" data-shape="diamond">
+                  <div class="option-visual-shape shape-diamond"></div>
+                  <span>Diamond</span>
+                </div>
+                <div class="option-card" data-shape="hexagon">
+                  <div class="option-visual-shape shape-hexagon"></div>
+                  <span>Hexagon</span>
+                </div>
+                <div class="option-card" data-shape="dot">
+                  <div class="option-visual-shape shape-dot"></div>
+                  <span>Dot</span>
+                </div>
+                <div class="option-card" data-shape="bubble">
+                  <div class="option-visual-shape shape-bubble"></div>
+                  <span>Bubble</span>
+                </div>
+                <div class="option-card" data-shape="pixel">
+                  <div class="option-visual-shape shape-pixel"></div>
+                  <span>Pixel</span>
+                </div>
+                <div class="option-card" data-shape="luxury">
+                  <div class="option-visual-shape shape-luxury"></div>
+                  <span>Luxury</span>
+                </div>
+                <div class="option-card" data-shape="ai">
+                  <div class="option-visual-shape shape-ai"></div>
+                  <span>AI Pattern</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Eye Frame Styles -->
+            <div class="input-wrapper">
+              <label>Eye Frame Style</label>
+              <div class="option-grid" id="eye-frame-container">
+                <div class="option-card active" data-eyeframe="square">
+                  <div class="option-visual-shape shape-square"></div>
+                  <span>Square</span>
+                </div>
+                <div class="option-card" data-eyeframe="rounded">
+                  <div class="option-visual-shape shape-rounded"></div>
+                  <span>Rounded</span>
+                </div>
+                <div class="option-card" data-eyeframe="circle">
+                  <div class="option-visual-shape shape-circle"></div>
+                  <span>Circle</span>
+                </div>
+                <div class="option-card" data-eyeframe="diamond">
+                  <div class="option-visual-shape shape-diamond"></div>
+                  <span>Diamond</span>
+                </div>
+                <div class="option-card" data-eyeframe="hexagon">
+                  <div class="option-visual-shape shape-hexagon"></div>
+                  <span>Hexagon</span>
+                </div>
+                <div class="option-card" data-eyeframe="corporate">
+                  <div class="option-visual-shape shape-pixel"></div>
+                  <span>Corporate</span>
+                </div>
+                <div class="option-card" data-eyeframe="glass">
+                  <div class="option-visual-shape shape-luxury"></div>
+                  <span>Glass</span>
+                </div>
+                <div class="option-card" data-eyeframe="modern">
+                  <div class="option-visual-shape shape-ai"></div>
+                  <span>Modern</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Eye Ball Styles -->
+            <div class="input-wrapper">
+              <label>Eye Ball Style</label>
+              <div class="option-grid" id="eye-ball-container">
+                <div class="option-card active" data-eyeball="square">
+                  <div class="option-visual-shape shape-square" style="transform: scale(0.6);"></div>
+                  <span>Square</span>
+                </div>
+                <div class="option-card" data-eyeball="circle">
+                  <div class="option-visual-shape shape-circle" style="transform: scale(0.6);"></div>
+                  <span>Circle</span>
+                </div>
+                <div class="option-card" data-eyeball="rounded">
+                  <div class="option-visual-shape shape-rounded" style="transform: scale(0.6);"></div>
+                  <span>Rounded</span>
+                </div>
+                <div class="option-card" data-eyeball="diamond">
+                  <div class="option-visual-shape shape-diamond" style="transform: scale(0.6);"></div>
+                  <span>Diamond</span>
+                </div>
+                <div class="option-card" data-eyeball="star">
+                  <div class="option-visual-shape shape-ai" style="transform: scale(0.6);"></div>
+                  <span>Star</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3. Dynamic Colors & Gradients -->
+        <div class="control-group glow-card" id="group-colors">
+          <div class="control-group-title">3. Brand Colors</div>
+          <div class="control-group-content">
+            
+            <div class="input-wrapper">
+              <label>Fill Type</label>
+              <select class="form-input" id="color-fill-type">
+                <option value="solid">Solid Color</option>
+                <option value="dual">Dual Color</option>
+                <option value="linear">Linear Gradient</option>
+                <option value="radial">Radial Gradient</option>
+                <option value="mesh">Mesh Style Gradient</option>
+              </select>
+            </div>
+
+            <div class="color-picker-row">
+              <div class="color-input-container">
+                <label for="color-picker-fg">Primary Color</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color-picker-fg" value="#4FACFE">
+                  <span class="color-picker-val" id="color-val-fg">#4FACFE</span>
+                </div>
+              </div>
+
+              <div class="color-input-container" id="gradient-color-container" style="display: none;">
+                <label for="color-picker-fg2">Secondary Color</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color-picker-fg2" value="#00F2FE">
+                  <span class="color-picker-val" id="color-val-fg2">#00F2FE</span>
+                </div>
+              </div>
+
+              <div class="color-input-container">
+                <label for="color-picker-bg">Background</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color-picker-bg" value="#050816">
+                  <span class="color-picker-val" id="color-val-bg">#050816</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gradient Angle Slider -->
+            <div class="slider-container" id="gradient-angle-container" style="display: none;">
+              <div class="slider-label-val">
+                <span>Gradient Angle</span>
+                <span id="label-val-angle">135°</span>
+              </div>
+              <input type="range" class="range-slider" id="input-gradient-angle" min="0" max="360" value="135">
+            </div>
+
+            <!-- Transparency toggle -->
+            <div class="input-wrapper" style="margin-top: 1rem; display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);">Transparent Background</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="toggle-transparent-bg">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4. Logo Embedding Panel -->
+        <div class="control-group glow-card" id="group-logo">
+          <div class="control-group-title">4. Logo Integration</div>
+          <div class="control-group-content">
+            
+            <div class="logo-search-wrapper">
+              <input type="text" class="form-input" id="logo-search-input" placeholder="Search Brand Logos (e.g., WhatsApp, Instagram)...">
+            </div>
+
+            <!-- Social Media Brand Library Deck -->
+            <div class="brand-scroll-grid" id="brand-logos-deck">
+              <!-- Brands dynamically populated by Javascript -->
+            </div>
+
+            <!-- Custom Logo Upload -->
+            <div class="logo-custom-upload">
+              <label>Custom Brand Logo</label>
+              <div class="custom-upload-btn-wrapper">
+                <button class="btn btn-secondary" style="width: 100%;">Choose File or Drag logo image here</button>
+                <input type="file" class="upload-input" id="logo-file-upload" accept="image/*">
+              </div>
+              <div class="slider-container">
+                <div class="slider-label-val">
+                  <span>Logo Coverage (Max 15% scanability safe)</span>
+                  <span id="label-val-logo-size">12%</span>
+                </div>
+                <input type="range" class="range-slider" id="input-logo-size" min="5" max="15" value="12">
+              </div>
+            </div>
+
+            <!-- Placement Modes -->
+            <div class="input-wrapper" style="margin-top: 1rem;">
+              <label>Placement Mode</label>
+              <select class="form-input" id="logo-placement-mode">
+                <option value="embedded">Embedded Matrix (Adapts modules around logo)</option>
+                <option value="corner">Corner Badge (Top Right Finder Area)</option>
+                <option value="side">Side Badge (Centered Right Edge)</option>
+                <option value="watermark">Watermark (Semi-transparent background)</option>
+                <option value="floating">Floating Badge (Centered overlay)</option>
+              </select>
+            </div>
+
+            <button class="btn btn-text" id="btn-remove-logo" style="margin-top: 0.5rem; display: none; color: #EF4444; width: 100%;">
+              Remove Active Logo
+            </button>
+
+          </div>
+        </div>
+
+        <!-- 5. AI Design styles -->
+        <div class="control-group glow-card" id="group-ai">
+          <div class="control-group-title">5. AI QR Designer Presets</div>
+          <div class="control-group-content">
+            <div class="ai-styles-grid">
+              <div class="ai-card" data-preset="corporate">
+                <span class="ai-card-icon">💼</span>
+                <span>Corporate</span>
+              </div>
+              <div class="ai-card" data-preset="luxury">
+                <span class="ai-card-icon">💎</span>
+                <span>Luxury</span>
+              </div>
+              <div class="ai-card" data-preset="restaurant">
+                <span class="ai-card-icon">🍽️</span>
+                <span>Restaurant</span>
+              </div>
+              <div class="ai-card" data-preset="agency">
+                <span class="ai-card-icon">🚀</span>
+                <span>Agency</span>
+              </div>
+              <div class="ai-card" data-preset="ecommerce">
+                <span class="ai-card-icon">🛒</span>
+                <span>E-Commerce</span>
+              </div>
+              <div class="ai-card" data-preset="realestate">
+                <span class="ai-card-icon">🏠</span>
+                <span>Real Estate</span>
+              </div>
+              <div class="ai-card" data-preset="healthcare">
+                <span class="ai-card-icon">🩺</span>
+                <span>Healthcare</span>
+              </div>
+              <div class="ai-card" data-preset="event">
+                <span class="ai-card-icon">🎟️</span>
+                <span>Event</span>
+              </div>
+              <div class="ai-card" data-preset="education">
+                <span class="ai-card-icon">🎓</span>
+                <span>Education</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Preview Sticky Column -->
+      <div class="preview-sticky">
+        <div class="glass-panel preview-container-card glow-card">
+          <div class="scan-beam" id="preview-scan-beam" style="display: none;"></div>
+          
+          <div class="preview-canvas-box">
+            <canvas id="qr-studio-canvas"></canvas>
+          </div>
+
+          <div class="scanability-badge" id="preview-scan-badge">
+            <div class="dot"></div>
+            <span id="scanability-percent">Scanability: 100% - Excellent</span>
+          </div>
+
+          <!-- Beam Controls -->
+          <div class="input-wrapper" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 1rem; margin-bottom: 1.5rem;">
+            <span style="font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);">Toggle Scan Beam Overlay</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-scan-beam">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="download-options-grid">
+            <button class="btn btn-primary" id="btn-download-png">Download PNG</button>
+            <button class="btn btn-secondary" id="btn-download-svg">Download SVG</button>
+          </div>
+
+          <div class="preview-actions-full">
+            <button class="btn btn-primary" id="btn-save-project" style="width: 100%; display: none; background: linear-gradient(135deg, #10B981 0%, #059669 100%); box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3); margin-bottom: 0.4rem;">
+              💾 Save Campaign
+            </button>
+            <button class="btn btn-secondary" id="btn-copy-embed" style="width: 100%;">
+              Copy Embedded HTML
+            </button>
+            <button class="btn btn-text" id="btn-print-qr" style="width: 100%;">
+              Print Hard Copy
+            </button>
+          </div>
+
+          <!-- Free Plan Usage Panel -->
+          <div id="usage-panel" class="glass-panel" style="margin-top: 1.2rem; padding: 1rem; width: 100%; text-align: center; border: 1px solid var(--glass-border); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03);">
+            <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem;" id="usage-title">Free Plan</div>
+            <div style="font-size: 1.1rem; font-weight: bold; color: var(--accent-sec); font-family: var(--font-display);" id="usage-stats">Used: 0 / 5</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;" id="usage-remaining">Remaining: 5</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Ready to Use Templates Section -->
+  <section class="section" id="templates">
+    <div class="section-header">
+      <h2>One-Click Designer Templates</h2>
+      <p>Apply ready-made, brand-compliant styles optimized for conversion, scanning frequency, and high-fidelity output.</p>
+    </div>
+
+    <div class="templates-grid" id="templates-deck">
+      <!-- Templates populated dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- Live Analytics Dashboard Section -->
+  <section class="section" id="analytics">
+    <div class="section-header">
+      <h2>Campaign Analytics Dashboard</h2>
+      <p>Monitor campaign conversions, tracking scans, geo-location statistics, device distributions, and active metrics in real time.</p>
+    </div>
+
+    <!-- Stats summary grid -->
+    <div class="dash-stats-grid">
+      <div class="glass-panel dash-stat-card glow-card">
+        <span class="dash-stat-lbl">Total Scan Volume</span>
+        <div class="dash-stat-num" id="stat-total-scans">1,248,390</div>
+        <div class="dash-stat-diff up">
+          <span>▲ 18.2%</span> <span style="color: var(--text-muted); font-weight: 400;">vs last week</span>
+        </div>
+      </div>
+      <div class="glass-panel dash-stat-card glow-card">
+        <span class="dash-stat-lbl">Unique Scan Leads</span>
+        <div class="dash-stat-num" id="stat-unique-scans">948,012</div>
+        <div class="dash-stat-diff up">
+          <span>▲ 12.4%</span> <span style="color: var(--text-muted); font-weight: 400;">vs last week</span>
+        </div>
+      </div>
+      <div class="glass-panel dash-stat-card glow-card">
+        <span class="dash-stat-lbl">Avg Response Time</span>
+        <div class="dash-stat-num" id="stat-avg-time">1.4s</div>
+        <div class="dash-stat-diff down">
+          <span>▼ 4.1%</span> <span style="color: var(--text-muted); font-weight: 400;">latency reduction</span>
+        </div>
+      </div>
+      <div class="glass-panel dash-stat-card glow-card">
+        <span class="dash-stat-lbl">Conversion Efficiency</span>
+        <div class="dash-stat-num" id="stat-conversion">4.82%</div>
+        <div class="dash-stat-diff up">
+          <span>▲ 0.8%</span> <span style="color: var(--text-muted); font-weight: 400;">conversion growth</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Dashboard Layout -->
+    <div class="dashboard-grid">
+      
+      <!-- Charts Col -->
+      <div>
+        <!-- Scan Campaigns Trend Line Chart -->
+        <div class="glass-panel dash-chart-card glow-card">
+          <div class="dash-chart-header">
+            <h3>Scan Traffic Analytics</h3>
+            <div class="dash-filters">
+              <button class="dash-filter-btn active" data-range="24h">24H</button>
+              <button class="dash-filter-btn" data-range="7d">7D</button>
+              <button class="dash-filter-btn" data-range="30d">30D</button>
+            </div>
+          </div>
+          <!-- SVG Line Chart Container -->
+          <div class="chart-svg-container" id="traffic-chart-wrapper">
+            <!-- Will render dynamic SVG nodes inside script.js -->
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem;">
+          <!-- Device Share Doughnut -->
+          <div class="glass-panel dash-chart-card glow-card" style="min-height: 280px; margin-bottom: 0;">
+            <div class="dash-chart-header">
+              <h3>Device OS share</h3>
+            </div>
+            <div class="chart-svg-container" id="device-chart-wrapper" style="height: 180px;">
+              <!-- Render dynamic SVG Pie/Doughnut -->
+            </div>
+          </div>
+          
+          <!-- Geographic Bar Chart -->
+          <div class="glass-panel dash-chart-card glow-card" style="min-height: 280px; margin-bottom: 0;">
+            <div class="dash-chart-header">
+              <h3>Top Scanned Geographies</h3>
+            </div>
+            <div class="chart-svg-container" id="geo-chart-wrapper" style="height: 180px;">
+              <!-- Render dynamic SVG Bars -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live scan stream -->
+      <div>
+        <div class="glass-panel live-feed-card glow-card">
+          <div class="dash-chart-header" style="margin-bottom: 1rem;">
+            <h3>Live Global scan Stream</h3>
+            <span style="font-size: 0.75rem; font-weight: 600; color: #10B981; text-transform: uppercase;">● Live Monitoring</span>
+          </div>
+          <div class="live-feed-list" id="realtime-scans-feed">
+            <!-- Populated continuously by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Platform Features Section -->
+  <!-- Admin Dashboard Section -->
+  <section class="section" id="admin-panel-section" style="display: none;">
+    <div class="section-header">
+      <h2 style="color: var(--accent-sec);">Admin Control Center</h2>
+      <p>Manage platform configuration, override limits, review database users, and monitor SaaS metrics.</p>
+    </div>
+    
+    <div class="glass-panel glow-card" style="padding: 2.5rem; margin-bottom: 2rem;">
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;" class="admin-stats-row">
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center; background: rgba(255,255,255,0.02);">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Total Registered Users</span>
+          <div style="font-size: 2.5rem; font-weight: bold; margin-top: 0.5rem; font-family: var(--font-display);" id="admin-stat-users">0</div>
+        </div>
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center; background: rgba(255,255,255,0.02);">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Active Cloud Campaigns</span>
+          <div style="font-size: 2.5rem; font-weight: bold; margin-top: 0.5rem; font-family: var(--font-display);" id="admin-stat-projects">0</div>
+        </div>
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center; background: rgba(255,255,255,0.02);">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">System Health Status</span>
+          <div style="font-size: 2.2rem; font-weight: bold; margin-top: 0.6rem; color: #10B981; font-family: var(--font-display);">99.9% Online</div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 1.2rem; font-family: var(--font-display);">User Accounts Management</h3>
+      <div style="overflow-x: auto; width: 100%;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 700px;" class="admin-table">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+              <th style="padding: 1rem;">User ID / Email</th>
+              <th style="padding: 1rem;">Subscription Tier</th>
+              <th style="padding: 1rem;">QRs Generated</th>
+              <th style="padding: 1rem; text-align: right;">Actions & Role Overrides</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-list">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-header">
+      <h2>Advanced Features</h2>
+      <p>Fully equipped to handle massive traffic, custom white labeling, bulk exports, and custom domains.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="glass-panel feature-card glow-card">
+        <div class="feature-icon-container">🔄</div>
+        <h3>Dynamic URL Redirects</h3>
+        <p>Change your target link at any time without reprinting. Maintain scanability links and redirect campaigns on the fly.</p>
+      </div>
+      <div class="glass-panel feature-card glow-card">
+        <div class="feature-icon-container">📊</div>
+        <h3>Comprehensive Analytics</h3>
+        <p>Record geographical coordinate locations, unique device operating systems, scan times, and browser client parameters.</p>
+      </div>
+      <div class="glass-panel feature-card glow-card">
+        <div class="feature-icon-container">🏷️</div>
+        <h3>Custom Branding</h3>
+        <p>Integrate corporate brand colors, vector logos, and design themes while preserving error-correction capabilities.</p>
+      </div>
+      <div class="glass-panel feature-card glow-card">
+        <div class="feature-icon-container">📦</div>
+        <h3>Bulk QR Generator</h3>
+        <p>Create thousands of custom dynamic QR codes instantly via CSV data upload or programmatic spreadsheet exports.</p>
+      </div>
+      <div class="glass-panel feature-card glow-card">
+        <div class="feature-icon-container">🌐</div>
+        <h3>White Label Domains</h3>
+        <p>Use your own domain routing (e.g. qr.yourbrand.com) to reinforce branding trust and improve conversion scan rates.</p>
+      </div>
+      <div class="glass-panel feature-card glow-card">
+        <div class="feature-icon-container">🔑</div>
+        <h3>Enterprise Developer API</h3>
+        <p>Integrate dynamic code creation into CRM engines, sales pipelines, and transactional database pipelines seamlessly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer API Docs Preview Section -->
+  <section class="section" id="api">
+    <div class="section-header">
+      <h2>Developer API Access</h2>
+      <p>Integrate programmatically. Create dynamic codes and read analytics using REST endpoints.</p>
+    </div>
+
+    <div class="glass-panel api-preview-card glow-card">
+      <div class="api-tabs">
+        <button class="api-tab-btn active" data-lang="curl">cURL</button>
+        <button class="api-tab-btn" data-lang="node">Node.js</button>
+        <button class="api-tab-btn" data-lang="python">Python</button>
+      </div>
+
+      <div class="api-code-block" id="api-code-content">
+        <!-- Render code markup based on selected tab -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Plans Section -->
+  <section class="section" id="pricing">
+    <div class="section-header">
+      <h2>Flexible Subscriptions</h2>
+      <p>Start generating static and dynamic codes. Upgrade as your campaigns scale globally.</p>
+    </div>
+
+    <div class="pricing-toggle-wrapper">
+      <span class="pricing-toggle-label active" id="billing-monthly">Monthly Billing</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="pricing-billing-toggle">
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="pricing-toggle-label" id="billing-yearly">Annual Billing (Save 20%)</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter plan -->
+      <div class="glass-panel pricing-card glow-card">
+        <div class="price-header">
+          <h3>Starter</h3>
+          <p class="desc">For individual freelancers or small portfolios.</p>
+        </div>
+        <div class="price-value-box">
+          <span class="price-amount">$0</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <ul class="price-features-list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            5 Static QR Codes
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            1 Dynamic Campaign
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Standard module layouts
+          </li>
+          <li class="disabled">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+            Dynamic logo embedding
+          </li>
+          <li class="disabled">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+            Geo-location details
+          </li>
+        </ul>
+        <button class="btn btn-secondary" style="width:100%;">Get Started</button>
+      </div>
+
+      <!-- Pro plan -->
+      <div class="glass-panel pricing-card popular glow-card">
+        <div class="popular-badge">Popular</div>
+        <div class="price-header">
+          <h3>Pro Campaigner</h3>
+          <p class="desc">For scaling marketing channels and growth teams.</p>
+        </div>
+        <div class="price-value-box">
+          <span class="price-amount" id="price-pro-amount">$14</span>
+          <span class="price-period" id="price-pro-period">/ month</span>
+        </div>
+        <ul class="price-features-list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Unlimited Static QRs
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            150 Dynamic Campaigns
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Complete Studio customizations
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Custom Logo Embedding & badges
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Real-time Scan Analytics
+          </li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%;">Upgrade to Pro</button>
+      </div>
+
+      <!-- Enterprise plan -->
+      <div class="glass-panel pricing-card glow-card">
+        <div class="price-header">
+          <h3>Enterprise</h3>
+          <p class="desc">For multi-national operations and developer API grids.</p>
+        </div>
+        <div class="price-value-box">
+          <span class="price-amount" id="price-ent-amount">$39</span>
+          <span class="price-period" id="price-ent-period">/ month</span>
+        </div>
+        <ul class="price-features-list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Unlimited Dynamic Campaigns
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Multi-brand domains (white labeling)
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Bulk generation up to 10k per batch
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Developer API Access tokens
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+            Dedicated customer engineer (24h SLA)
+          </li>
+        </ul>
+        <button class="btn btn-secondary" style="width:100%;">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Watch Demo Modal -->
+  <div class="modal-overlay" id="demo-modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="modal-close">×</button>
+      <div class="demo-video-placeholder">
+        <button class="demo-play-btn" id="modal-play-btn">▶</button>
+        <h3 style="font-family: var(--font-display); font-size: 1.5rem;">QRHOOK 2.0 Walkthrough</h3>
+        <p style="max-width: 400px; text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+          Experience how our real-time scanning analytics and vector personalization engine integrates directly into enterprise software.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon" style="width:30px; height:30px;">
+            <!-- Custom Premium Square QR Symbol in Footer -->
+            <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="footer-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4FACFE" />
+                  <stop offset="100%" stop-color="#00F2FE" />
+                </linearGradient>
+              </defs>
+              <rect x="12" y="12" width="26" height="26" fill="none" stroke="url(#footer-logo-grad)" stroke-width="5" />
+              <rect x="21" y="21" width="8" height="8" fill="url(#footer-logo-grad)" />
+              <rect x="62" y="12" width="26" height="26" fill="none" stroke="url(#footer-logo-grad)" stroke-width="5" />
+              <rect x="71" y="21" width="8" height="8" fill="url(#footer-logo-grad)" />
+              <rect x="12" y="62" width="26" height="26" fill="none" stroke="url(#footer-logo-grad)" stroke-width="5" />
+              <rect x="21" y="71" width="8" height="8" fill="url(#footer-logo-grad)" />
+              <rect x="62" y="62" width="26" height="6" fill="url(#footer-logo-grad)" />
+              <rect x="82" y="68" width="6" height="12" fill="url(#footer-logo-grad)" />
+              <rect x="70" y="80" width="18" height="8" fill="url(#footer-logo-grad)" />
+              <rect x="47" y="21" width="6" height="6" fill="url(#footer-logo-grad)" opacity="0.8" />
+              <rect x="47" y="47" width="6" height="6" fill="url(#footer-logo-grad)" />
+              <rect x="21" y="47" width="6" height="6" fill="url(--footer-logo-grad)" opacity="0.8" />
+              <rect x="71" y="47" width="6" height="6" fill="url(#footer-logo-grad)" opacity="0.6" />
+              <rect x="47" y="71" width="6" height="6" fill="url(#footer-logo-grad)" opacity="0.9" />
+            </svg>
+          </div>
+          QRHOOK
+        </a>
+        <p>Creating premium, scannable, brand-accurate interactions since 2024.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#builder-studio">QR Builder</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#analytics">Dashboard Analytics</a></li>
+          <li><a href="#pricing">Sub Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Developers</h4>
+        <ul>
+          <li><a href="#api">API Preview docs</a></li>
+          <li><a href="#">SDK Integration</a></li>
+          <li><a href="#">Webhook Status</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Brand Assets</a></li>
+          <li><a href="#">Security Audit</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">GDPR Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 QRHOOK SaaS Inc. All rights reserved.</p>
+      <div class="system-status">
+        <div class="indicator"></div>
+        <span>All Systems Operational (99.9% Uptime)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modals -->
+  
+  <!-- 1. Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-content glass-panel" style="max-width: 420px; padding: 2.5rem; aspect-ratio: auto;">
+      <button class="modal-close-btn" id="login-close">×</button>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.5rem; text-align: center;">Welcome Back</h2>
+      <p style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Access your dashboard and dynamic projects.</p>
+      
+      <form id="login-form">
+        <div class="input-wrapper">
+          <label for="login-email">Email Address</label>
+          <input type="email" class="form-input" id="login-email" required placeholder="name@company.com">
+        </div>
+        <div class="input-wrapper">
+          <label for="login-password">Password</label>
+          <input type="password" class="form-input" id="login-password" required placeholder="••••••••">
+        </div>
+        
+        <div class="input-wrapper" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+          <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; text-transform: none; font-size: 0.85rem; font-weight: normal;">
+            <input type="checkbox" id="login-remember" checked style="accent-color: var(--accent);">
+            Remember my session
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;" id="login-submit-btn">Login to Account</button>
+      </form>
+      <p style="text-align: center; font-size: 0.85rem; color: var(--text-muted);">
+        Don't have an account? <a href="#" id="link-goto-signup" style="color: var(--accent-sec); text-decoration: none; font-weight: 600;">Sign Up Free</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. Sign Up Modal -->
+  <div class="modal-overlay" id="signup-modal">
+    <div class="modal-content glass-panel" style="max-width: 420px; padding: 2.5rem; aspect-ratio: auto;">
+      <button class="modal-close-btn" id="signup-close">×</button>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.5rem; text-align: center;">Create Account</h2>
+      <p style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Get 20 free projects, logo uploads, and analytics access.</p>
+      
+      <form id="signup-form">
+        <div class="input-wrapper">
+          <label for="signup-email">Email Address</label>
+          <input type="email" class="form-input" id="signup-email" required placeholder="name@company.com">
+        </div>
+        <div class="input-wrapper">
+          <label for="signup-password">Password (min 6 characters)</label>
+          <input type="password" class="form-input" id="signup-password" required placeholder="••••••••">
+          <!-- Password strength indicator -->
+          <div style="height: 3px; background: rgba(255,255,255,0.1); margin-top: 0.4rem; border-radius: var(--radius-full); overflow: hidden;">
+            <div id="password-strength-bar" style="height: 100%; width: 0%; transition: width 0.3s, background-color 0.3s;"></div>
+          </div>
+          <span id="password-strength-text" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.2rem; display: block;">Weak password</span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;" id="signup-submit-btn">Register Free Account</button>
+      </form>
+      <p style="text-align: center; font-size: 0.85rem; color: var(--text-muted);">
+        Already have an account? <a href="#" id="link-goto-login" style="color: var(--accent-sec); text-decoration: none; font-weight: 600;">Log In</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 3. Supabase Integration Config Modal -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-content glass-panel" style="max-width: 460px; padding: 2.5rem; aspect-ratio: auto;">
+      <button class="modal-close-btn" id="settings-close">×</button>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.5rem; text-align: center; color: var(--accent-sec);">Supabase Database Config</h2>
+      <p style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Connect to your secure cloud database for real user logins and dynamic campaign storage.</p>
+      
+      <form id="settings-form">
+        <div class="input-wrapper">
+          <label for="settings-db-url">Supabase Project URL</label>
+          <input type="url" class="form-input" id="settings-db-url" placeholder="https://xxxxxx.supabase.co">
+        </div>
+        <div class="input-wrapper">
+          <label for="settings-db-key">Supabase Anon/Public API Key</label>
+          <input type="password" class="form-input" id="settings-db-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+        </div>
+        
+        <div style="background: rgba(79, 172, 254, 0.08); border: 1px solid rgba(79, 172, 254, 0.2); padding: 0.8rem; border-radius: var(--radius-sm); font-size: 0.8rem; margin-bottom: 1.5rem; line-height: 1.4;">
+          <span style="font-weight: 600; color: var(--accent-sec);">Note:</span> If left empty, the application runs in <strong>LocalMock Mode</strong>, storing accounts and data securely inside your browser's local storage. Great for testing!
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Connection Settings</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Freemium Limit Modal -->
+  <div class="modal-overlay" id="freemium-limit-modal">
+    <div class="modal-content glass-panel" style="max-width: 440px; padding: 2.5rem; text-align: center; aspect-ratio: auto;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.8rem;">Create Your Free Account</h2>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.5;">
+        You have reached the free generation limit of 5 codes. <br>Create an account to continue generating QR codes, unlocking social logo libraries, and saving your projects.
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.8rem; width: 100%;">
+        <button class="btn btn-primary" id="limit-btn-signup">Sign Up Free</button>
+        <button class="btn btn-secondary" id="limit-btn-login">Login to Existing Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Free Plan Actions Limit Modal -->
+  <div class="modal-overlay" id="premium-upgrade-modal">
+    <div class="modal-content glass-panel" style="max-width: 440px; padding: 2.5rem; text-align: center; aspect-ratio: auto;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.8rem;" id="premium-modal-title">Free Plan Limit Reached</h2>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.5;" id="premium-modal-message">
+        You have used all 5 free actions.<br>Upgrade to Pro for unlimited downloads, saves, exports, and printing.
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.8rem; width: 100%;">
+        <button class="btn btn-primary" id="premium-btn-upgrade" style="background: var(--accent); color: #fff;">Upgrade Now</button>
+        <button class="btn btn-secondary" id="premium-btn-close">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
