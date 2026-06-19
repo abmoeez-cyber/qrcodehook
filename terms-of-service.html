@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — QRHOOK</title>
+  <meta name="description" content="QRHOOK Terms of Service — Read the legal terms governing your use of the QRHOOK QR code SaaS platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #050816;
+      --bg2:         #0a0f2e;
+      --cyan-start:  #4FACFE;
+      --cyan-end:    #00F2FE;
+      --accent:      linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      --glass-bg:    rgba(255,255,255,0.04);
+      --glass-border:rgba(79,172,254,0.18);
+      --text:        #e2e8f0;
+      --muted:       #8892a4;
+      --heading:     #f0f6ff;
+      --radius:      16px;
+      --radius-sm:   10px;
+      --transition:  0.25s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── BACKGROUND ORBS ──────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 10%,  rgba(79,172,254,0.09) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 55% at 85% 80%,  rgba(0,242,254,0.07)  0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 50% 50%,  rgba(79,172,254,0.04) 0%, transparent 70%);
+    }
+
+    /* Animated floating particles */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatParticle linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatParticle {
+      0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ─── SCROLLBAR ────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4FACFE, #00F2FE);
+      border-radius: 3px;
+    }
+
+    /* ─── LAYOUT WRAPPER ───────────────────────────────────── */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── TOP NAV BAR ──────────────────────────────────────── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(5, 8, 22, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(79,172,254,0.10);
+      margin: 0 -24px;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1px solid rgba(79,172,254,0.35);
+      background: rgba(79,172,254,0.08);
+      color: #4FACFE;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .back-btn:hover {
+      background: rgba(79,172,254,0.18);
+      border-color: rgba(79,172,254,0.6);
+      box-shadow: 0 0 20px rgba(79,172,254,0.2);
+      transform: translateX(-2px);
+    }
+    .back-btn svg { transition: transform var(--transition); }
+    .back-btn:hover svg { transform: translateX(-3px); }
+
+    /* ─── HERO HEADER ──────────────────────────────────────── */
+    .doc-hero {
+      text-align: center;
+      padding: 72px 0 56px;
+    }
+
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: rgba(79,172,254,0.10);
+      border: 1px solid rgba(79,172,254,0.25);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4FACFE;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .doc-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      color: var(--heading);
+      margin-bottom: 16px;
+    }
+    .doc-hero h1 span {
+      background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .doc-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+
+    /* ─── QUICK NAV ────────────────────────────────────────── */
+    .quick-nav {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+    }
+    .quick-nav h3 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4FACFE;
+      margin-bottom: 16px;
+    }
+    .quick-nav ol {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 6px 20px;
+      padding-left: 18px;
+    }
+    .quick-nav li { font-size: 0.9rem; color: var(--muted); }
+    .quick-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .quick-nav a:hover { color: #4FACFE; }
+
+    /* ─── SECTION CARDS ────────────────────────────────────── */
+    .tos-section {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      scroll-margin-top: 100px;
+    }
+    .tos-section:hover {
+      border-color: rgba(79,172,254,0.30);
+      box-shadow: 0 8px 40px rgba(79,172,254,0.06);
+    }
+
+    .section-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4FACFE;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tos-section h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(79,172,254,0.12);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(79,172,254,0.12);
+      border: 1px solid rgba(79,172,254,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .tos-section p {
+      color: var(--text);
+      margin-bottom: 16px;
+      font-size: 0.965rem;
+      line-height: 1.8;
+    }
+    .tos-section p:last-child { margin-bottom: 0; }
+
+    .tos-section ul, .tos-section ol {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+    .tos-section li {
+      color: var(--text);
+      font-size: 0.965rem;
+      margin-bottom: 10px;
+      line-height: 1.75;
+    }
+    .tos-section li:last-child { margin-bottom: 0; }
+
+    .tos-section strong { color: var(--heading); font-weight: 600; }
+
+    /* ─── PRICING TABLE ────────────────────────────────────── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .plan-card {
+      border-radius: var(--radius-sm);
+      padding: 24px 20px;
+      border: 1px solid rgba(79,172,254,0.15);
+      background: rgba(255,255,255,0.03);
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      opacity: 0.6;
+    }
+    .plan-card.featured::before { opacity: 1; }
+    .plan-card.featured {
+      border-color: rgba(79,172,254,0.35);
+      background: rgba(79,172,254,0.06);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(79,172,254,0.15);
+      color: #4FACFE;
+      margin-bottom: 12px;
+    }
+
+    .plan-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+    .plan-price {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #4FACFE;
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+    .plan-price sup { font-size: 0.9rem; vertical-align: super; }
+    .plan-period {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .plan-features li {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .plan-features li::before {
+      content: '\2713';
+      color: #4FACFE;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ─── INFO BOX ─────────────────────────────────────────── */
+    .info-box {
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .info-box.blue {
+      background: rgba(79,172,254,0.08);
+      border: 1px solid rgba(79,172,254,0.2);
+    }
+    .info-box.amber {
+      background: rgba(251,191,36,0.06);
+      border: 1px solid rgba(251,191,36,0.18);
+    }
+    .info-box.red {
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.18);
+    }
+    .info-box .ib-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .info-box .ib-text { font-size: 0.9rem; line-height: 1.65; color: var(--text); }
+    .info-box .ib-text strong { color: var(--heading); }
+
+    /* ─── DIVIDER ──────────────────────────────────────────── */
+    .tos-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(79,172,254,0.15), transparent);
+      margin: 8px 0 24px;
+    }
+
+    /* ─── CONTACT CARD ─────────────────────────────────────── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(79,172,254,0.10) 0%, rgba(0,242,254,0.06) 100%);
+      border: 1px solid rgba(79,172,254,0.25);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .contact-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 10px;
+    }
+    .contact-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
+    .contact-card a.email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      color: #050816;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 24px rgba(79,172,254,0.25);
+    }
+    .contact-card a.email-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 36px rgba(79,172,254,0.40);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 48px 0 32px;
+      border-top: 1px solid rgba(79,172,254,0.08);
+      margin-top: 64px;
+    }
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .footer-wordmark {
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: #4FACFE; }
+    .footer-links .sep { color: rgba(255,255,255,0.15); }
+    .footer-copy { font-size: 0.82rem; color: var(--muted); }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .topbar { padding: 14px 20px; margin: 0 -24px; }
+      .tos-section { padding: 24px 22px; }
+      .doc-hero { padding: 52px 0 40px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .quick-nav ol { grid-template-columns: 1fr; }
+      .contact-card { padding: 28px 22px; }
+    }
+
+    /* ─── SUB-HEADING inside section ─────────────────────────*/
+    .sub-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 22px 0 10px;
+    }
+
+    /* ─── TABLE ────────────────────────────────────────────── */
+    .tos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 20px 0;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+    }
+    .tos-table th {
+      text-align: left;
+      padding: 10px 16px;
+      background: rgba(79,172,254,0.10);
+      color: #4FACFE;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(79,172,254,0.2);
+    }
+    .tos-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: var(--text);
+      vertical-align: top;
+    }
+    .tos-table tr:last-child td { border-bottom: none; }
+    .tos-table tr:hover td { background: rgba(79,172,254,0.03); }
+
+    /* Inline link style */
+    .inline-link {
+      color: #4FACFE;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .inline-link:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating particles script -->
+  <script>
+    (function(){
+      var colors = ['rgba(79,172,254,0.35)', 'rgba(0,242,254,0.25)', 'rgba(79,172,254,0.2)'];
+      for(var i = 0; i < 18; i++){
+        var p = document.createElement('div');
+        p.className = 'particle';
+        var size = Math.random() * 4 + 2;
+        p.style.cssText =
+          'width:' + size + 'px;' +
+          'height:' + size + 'px;' +
+          'background:' + colors[Math.floor(Math.random() * colors.length)] + ';' +
+          'left:' + (Math.random() * 100) + '%;' +
+          'animation-duration:' + (Math.random() * 18 + 12) + 's;' +
+          'animation-delay:' + (Math.random() * 10) + 's;';
+        document.body.appendChild(p);
+      }
+    })();
+  </script>
+
+  <!-- ╔══════════════ TOP NAV ══════════════╗ -->
+  <nav class="topbar" role="navigation" aria-label="Site navigation">
+    <a href="index.html" class="logo-link" aria-label="QRHOOK Home">
+      <!-- QR-module inspired SVG logo -->
+      <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="navlg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4FACFE"/>
+            <stop offset="100%" stop-color="#00F2FE"/>
+          </linearGradient>
+        </defs>
+        <!-- Top-left finder pattern -->
+        <rect x="1" y="1" width="16" height="16" rx="3" stroke="url(#navlg)" stroke-width="2" fill="none"/>
+        <rect x="4" y="4" width="10" height="10" rx="1.5" fill="url(#navlg)" opacity="0.85"/>
+        <!-- Top-right finder pattern -->
+        <rect x="23" y="1" width="16" height="16" rx="3" stroke="url(#navlg)" stroke-width="2" fill="none"/>
+        <rect x="26" y="4" width="10" height="10" rx="1.5" fill="url(#navlg)" opacity="0.85"/>
+        <!-- Bottom-left finder pattern -->
+        <rect x="1" y="23" width="16" height="16" rx="3" stroke="url(#navlg)" stroke-width="2" fill="none"/>
+        <rect x="4" y="26" width="10" height="10" rx="1.5" fill="url(#navlg)" opacity="0.85"/>
+        <!-- Data modules -->
+        <rect x="23" y="23" width="5" height="5" rx="1" fill="url(#navlg)" opacity="0.7"/>
+        <rect x="30" y="23" width="5" height="5" rx="1" fill="url(#navlg)" opacity="0.9"/>
+        <rect x="23" y="30" width="5" height="5" rx="1" fill="url(#navlg)" opacity="0.9"/>
+        <rect x="30" y="30" width="5" height="5" rx="1" fill="url(#navlg)" opacity="0.6"/>
+        <rect x="26.5" y="26.5" width="3" height="3" rx="0.5" fill="#00F2FE"/>
+      </svg>
+      <span class="logo-wordmark">QRHOOK</span>
+    </a>
+
+    <a href="index.html" class="back-btn" aria-label="Back to Home">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 12L6 8l4-4"/>
+      </svg>
+      Back to Home
+    </a>
+  </nav>
+
+  <!-- ╔══════════════ PAGE CONTENT ══════════════╗ -->
+  <div class="page-wrapper">
+
+    <!-- ── Hero Section ── -->
+    <header class="doc-hero">
+      <div class="doc-badge">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="#4FACFE" aria-hidden="true"><path d="M6 1L7.5 4.5H11L8.2 6.8 9.2 10.5 6 8.2l-3.2 2.3 1-3.7L1 4.5h3.5z"/></svg>
+        Legal Document
+      </div>
+      <h1>Terms of <span>Service</span></h1>
+      <p style="color:var(--muted); font-size:1rem; max-width:520px; margin:12px auto 0; line-height:1.75;">
+        Please read these terms carefully before using the QRHOOK platform. By accessing or using our service, you agree to be bound by these terms.
+      </p>
+      <div class="doc-meta">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4FACFE" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Last Updated: June 19, 2026
+        </span>
+        <span class="dot"></span>
+        <span>Effective Upon Acceptance</span>
+        <span class="dot"></span>
+        <span>Version 2.1</span>
+      </div>
+    </header>
+
+    <!-- ── Table of Contents ── -->
+    <nav class="quick-nav" aria-label="Table of contents">
+      <h3>&#128203; Table of Contents</h3>
+      <ol>
+        <li><a href="#acceptance">Acceptance of Terms</a></li>
+        <li><a href="#description">Description of Service</a></li>
+        <li><a href="#plans">Plans &amp; Pricing</a></li>
+        <li><a href="#accounts">User Accounts</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#prohibited">Prohibited Uses</a></li>
+        <li><a href="#payment">Payment &amp; Billing</a></li>
+        <li><a href="#cancellation">Cancellation &amp; Refunds</a></li>
+        <li><a href="#privacy">Privacy &amp; Data</a></li>
+        <li><a href="#disclaimers">Disclaimers</a></li>
+        <li><a href="#liability">Limitation of Liability</a></li>
+        <li><a href="#indemnification">Indemnification</a></li>
+        <li><a href="#governing">Governing Law</a></li>
+        <li><a href="#changes">Changes to Terms</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ol>
+    </nav>
+
+    <div class="tos-divider"></div>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 1: ACCEPTANCE -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="acceptance">
+      <span class="section-number">Section 01</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128220;</div>
+        Acceptance of Terms
+      </h2>
+      <p>
+        Welcome to <strong>QRHOOK</strong>. These Terms of Service ("Terms," "Agreement") constitute a legally binding agreement between you ("User," "you," or "your") and <strong>QRHOOK SaaS Inc.</strong> ("Company," "we," "us," or "our"), governing your access to and use of the QRHOOK platform, website, APIs, mobile applications, and all related services (collectively, the "Service").
+      </p>
+      <p>
+        By creating an account, clicking "I Agree," accessing, or using any part of the Service, you confirm that you have read, understood, and agree to be bound by these Terms, our <a href="privacy-policy.html" class="inline-link">Privacy Policy</a>, and any additional guidelines or policies incorporated herein by reference. If you do not agree to these Terms in their entirety, you must immediately discontinue use of the Service.
+      </p>
+      <div class="info-box blue">
+        <span class="ib-icon" aria-hidden="true">&#8505;&#65039;</span>
+        <div class="ib-text">
+          <strong>Eligibility:</strong> You must be at least <strong>18 years of age</strong> (or the age of majority in your jurisdiction) and have the legal authority to enter into this Agreement. If you are accessing the Service on behalf of a company or other legal entity, you represent and warrant that you have the authority to bind that entity to these Terms.
+        </div>
+      </div>
+      <p>
+        If you are under 18 years of age, you may only use the Service with the express consent and supervision of a parent or legal guardian who agrees to be bound by these Terms on your behalf.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 2: DESCRIPTION OF SERVICE -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="description">
+      <span class="section-number">Section 02</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#9889;</div>
+        Description of Service
+      </h2>
+      <p>
+        QRHOOK is a cloud-based Software-as-a-Service (SaaS) platform that enables individuals and organizations to create, customize, manage, track, and analyze QR codes and dynamic link-based workflows. The Service includes, but is not limited to, the following core capabilities:
+      </p>
+      <ul>
+        <li><strong>QR Code Generation:</strong> Create static and dynamic QR codes for URLs, vCards, plain text, Wi-Fi credentials, app store links, payment pages, PDF files, and more.</li>
+        <li><strong>Dynamic Link Management:</strong> Modify the destination of dynamic QR codes at any time without regenerating the QR image, preserving existing prints and deployments.</li>
+        <li><strong>Analytics &amp; Tracking:</strong> Monitor scan counts, geographic data, device types, operating systems, referral sources, and time-based scan trends.</li>
+        <li><strong>Bulk QR Creation:</strong> Generate multiple QR codes simultaneously via CSV upload or API integration (Pro and Enterprise plans).</li>
+        <li><strong>Custom Branding:</strong> Apply custom colors, logos, frames, and call-to-action text to QR codes to match your brand identity.</li>
+        <li><strong>API Access:</strong> Programmatically create, update, and manage QR codes via our RESTful API with JSON responses (Pro and Enterprise plans).</li>
+        <li><strong>Team Collaboration:</strong> Share QR code management access across team members with role-based permissions (Enterprise plan).</li>
+        <li><strong>Integrations:</strong> Connect QRHOOK with third-party tools including Zapier, Google Analytics, Meta Pixel, and webhook endpoints.</li>
+      </ul>
+      <p>
+        We reserve the right to modify, suspend, or discontinue any feature of the Service at any time, with or without notice. We will endeavor to provide advance notice for material changes where reasonably practicable. QRHOOK is not responsible for any data loss resulting from such changes.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 3: PLANS & PRICING -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="plans">
+      <span class="section-number">Section 03</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128142;</div>
+        Plans &amp; Pricing
+      </h2>
+      <p>
+        QRHOOK offers tiered subscription plans designed to meet the needs of individuals, growing businesses, and enterprise organizations. The following plan structure applies as of the effective date of these Terms:
+      </p>
+
+      <div class="pricing-grid">
+
+        <!-- Free Plan -->
+        <div class="plan-card">
+          <div class="plan-badge">Free</div>
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$0</div>
+          <div class="plan-period">Forever free &mdash; No credit card required</div>
+          <ul class="plan-features">
+            <li>5 QR code actions total</li>
+            <li>Static QR codes only</li>
+            <li>Basic customization</li>
+            <li>PNG &amp; SVG download</li>
+            <li>7-day scan analytics</li>
+            <li>Community support</li>
+          </ul>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="plan-card featured">
+          <div class="plan-badge">&#11088; Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price"><sup>$</sup>14</div>
+          <div class="plan-period">per month &nbsp;&bull;&nbsp; $11/mo billed annually</div>
+          <ul class="plan-features">
+            <li>Unlimited dynamic QR codes</li>
+            <li>Full analytics dashboard</li>
+            <li>Custom branding &amp; logo</li>
+            <li>Bulk QR generation (CSV)</li>
+            <li>API access (10,000 calls/mo)</li>
+            <li>Priority email support</li>
+            <li>Zapier &amp; GA4 integrations</li>
+            <li>90-day analytics retention</li>
+          </ul>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="plan-card">
+          <div class="plan-badge">Enterprise</div>
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price"><sup>$</sup>39</div>
+          <div class="plan-period">per month &nbsp;&bull;&nbsp; $31/mo billed annually</div>
+          <ul class="plan-features">
+            <li>Everything in Pro</li>
+            <li>Unlimited API calls</li>
+            <li>Team collaboration (10 seats)</li>
+            <li>White-label QR landing pages</li>
+            <li>SSO / SAML authentication</li>
+            <li>Dedicated account manager</li>
+            <li>Custom integrations</li>
+            <li>2-year analytics retention</li>
+            <li>SLA guarantee (99.9% uptime)</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="info-box amber">
+        <span class="ib-icon" aria-hidden="true">&#9888;&#65039;</span>
+        <div class="ib-text">
+          <strong>Free Plan Limitations:</strong> The Free (Starter) plan permits a maximum of <strong>5 QR code actions</strong> (create, update, or delete operations combined). Once this limit is reached, upgrading to a paid plan is required to create or modify additional QR codes. Existing free QR codes remain functional indefinitely even after reaching the limit.
+        </div>
+      </div>
+
+      <p class="sub-heading">Annual Billing Discount</p>
+      <p>
+        Users who elect annual billing receive a discounted effective monthly rate: Pro at <strong>$11/month</strong> (billed as $132/year) and Enterprise at <strong>$31/month</strong> (billed as $372/year). Annual subscriptions are billed in a single upfront payment on the subscription start date and renew automatically on the anniversary date unless cancelled at least 24 hours prior to renewal.
+      </p>
+
+      <p class="sub-heading">Plan Changes</p>
+      <p>
+        You may upgrade your plan at any time, with the change taking effect immediately and a prorated charge applied for the remainder of the billing period. Downgrading to a lower-tier plan takes effect at the end of the current billing cycle. Downgrading may result in loss of access to features not included in the lower-tier plan, and any data exceeding the lower tier's limits may become inaccessible (though not permanently deleted for a grace period of 30 days).
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 4: USER ACCOUNTS -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="accounts">
+      <span class="section-number">Section 04</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128100;</div>
+        User Accounts
+      </h2>
+      <p>
+        To access the Service, you must register for an account by providing accurate, current, and complete information as prompted by the registration form. You agree to maintain and promptly update your account information to keep it accurate, current, and complete at all times.
+      </p>
+
+      <p class="sub-heading">Account Security</p>
+      <ul>
+        <li>You are solely responsible for maintaining the confidentiality of your account credentials, including your password and any API keys associated with your account.</li>
+        <li>You agree to notify us immediately at <a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a> if you discover or suspect any unauthorized access to or use of your account.</li>
+        <li>You are responsible for all activities that occur under your account, whether or not authorized by you.</li>
+        <li>We recommend enabling two-factor authentication (2FA) available within your account security settings.</li>
+        <li>You may not share your account credentials with any third party. Each individual user must maintain their own account.</li>
+      </ul>
+
+      <p class="sub-heading">Account Termination by You</p>
+      <p>
+        You may delete your account at any time from your account settings dashboard. Upon account deletion, your QR codes will be deactivated and all associated data will be scheduled for permanent deletion within 30 days, after which it cannot be recovered. Dynamic QR codes linked to your account will cease to redirect upon account deletion.
+      </p>
+
+      <p class="sub-heading">Account Termination by Us</p>
+      <p>
+        We reserve the right to suspend or terminate your account, with or without notice, if: (a) you breach any provision of these Terms; (b) we are required to do so by applicable law or regulatory requirement; (c) we reasonably believe your account is being used for fraudulent, abusive, or illegal activities; or (d) your account has been inactive for more than 24 consecutive months. Upon termination by us, your right to use the Service immediately ceases.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 5: INTELLECTUAL PROPERTY -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="ip">
+      <span class="section-number">Section 05</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128274;</div>
+        Intellectual Property
+      </h2>
+
+      <p class="sub-heading">Our Intellectual Property</p>
+      <p>
+        The Service and all of its original content, features, functionality, design elements, source code, algorithms, interfaces, brand assets (including the QRHOOK name, logo, and visual identity), documentation, and any other proprietary materials are and shall remain the exclusive property of <strong>QRHOOK SaaS Inc.</strong> and are protected by applicable intellectual property laws including copyright, trademark, trade secret, and patent laws in the United States and internationally.
+      </p>
+      <p>
+        Nothing in these Terms grants you any ownership interest or license in our intellectual property except the limited, non-exclusive, non-transferable license to use the Service as expressly set forth herein. The QRHOOK name and logo are trademarks of QRHOOK SaaS Inc. and may not be used in connection with any product or service without our prior written consent.
+      </p>
+
+      <p class="sub-heading">Your Content &amp; License Grant</p>
+      <p>
+        You retain full ownership of all content you upload, submit, or create through the Service ("User Content"), including logos, images, URLs, text, and other materials embedded in your QR codes. By using the Service, you grant QRHOOK SaaS Inc. a limited, non-exclusive, royalty-free, worldwide license to host, store, process, reproduce, and display your User Content solely as necessary to provide and improve the Service.
+      </p>
+      <p>
+        You represent and warrant that: (a) you own or have sufficient rights to all User Content you submit; (b) your User Content does not infringe any third-party intellectual property rights; and (c) you have obtained all necessary consents to use any personal data included in your User Content in connection with the Service.
+      </p>
+
+      <p class="sub-heading">DMCA / Copyright Complaints</p>
+      <p>
+        If you believe that content accessible through our Service infringes your copyright, please send a written notice to <a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a> containing: (i) identification of the copyrighted work; (ii) identification of the infringing material with sufficient detail to locate it; (iii) your contact information; (iv) a statement of good faith belief that use is not authorized; and (v) a statement of accuracy under penalty of perjury, signed by you or an authorized agent.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 6: PROHIBITED USES -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="prohibited">
+      <span class="section-number">Section 06</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128683;</div>
+        Prohibited Uses
+      </h2>
+      <p>
+        You agree to use the Service only for lawful purposes and in accordance with these Terms. You expressly agree not to use the Service for any of the following:
+      </p>
+
+      <p class="sub-heading">Illegal &amp; Harmful Activities</p>
+      <ul>
+        <li>Creating QR codes that link to or facilitate illegal content, including child sexual abuse material (CSAM), terrorism-promoting content, or hate speech that violates applicable laws.</li>
+        <li>Engaging in phishing, spear-phishing, social engineering, identity theft, or impersonating any person, entity, or organization.</li>
+        <li>Distributing malware, ransomware, spyware, adware, viruses, Trojan horses, worms, or any other harmful or malicious code.</li>
+        <li>Facilitating fraud, money laundering, pyramid schemes, or any other deceptive practice.</li>
+        <li>Creating QR codes that distribute or promote illegal drugs, weapons, counterfeit goods, or other prohibited items.</li>
+      </ul>
+
+      <p class="sub-heading">Platform Abuse</p>
+      <ul>
+        <li>Attempting to gain unauthorized access to any portion of the Service, other user accounts, computer systems, or networks connected to the Service.</li>
+        <li>Interfering with, disrupting, or causing undue load on the Service, servers, or networks, including through denial-of-service attacks, flooding, or scripted automation beyond permitted API rate limits.</li>
+        <li>Reverse engineering, decompiling, disassembling, or otherwise attempting to derive the source code, underlying ideas, or algorithms of the Service.</li>
+        <li>Scraping, crawling, spidering, or harvesting data from the Service except as explicitly permitted by our API documentation and terms.</li>
+        <li>Using the Service to build a substantially similar competing product or service.</li>
+        <li>Circumventing, disabling, or tampering with any technological protection measures or access controls of the Service.</li>
+      </ul>
+
+      <p class="sub-heading">Content Standards</p>
+      <ul>
+        <li>Linking QR codes to adult content without appropriate age verification gates where required by applicable law.</li>
+        <li>Creating QR codes that promote discrimination based on race, ethnicity, national origin, sex, gender identity, sexual orientation, religion, age, disability, or any other protected characteristic.</li>
+        <li>Using the Service to send unsolicited commercial messages (spam) or to violate anti-spam laws including CAN-SPAM, CASL, or GDPR marketing consent requirements.</li>
+      </ul>
+
+      <div class="info-box red">
+        <span class="ib-icon" aria-hidden="true">&#128721;</span>
+        <div class="ib-text">
+          <strong>Enforcement:</strong> Violations of these prohibited use policies may result in immediate account suspension without refund, permanent ban, reporting to relevant law enforcement authorities, and/or civil or criminal legal action. We actively monitor for abuse and enforce these policies at our sole discretion.
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 7: PAYMENT & BILLING -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="payment">
+      <span class="section-number">Section 07</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128179;</div>
+        Payment &amp; Billing
+      </h2>
+
+      <p class="sub-heading">Payment Methods &amp; Processing</p>
+      <p>
+        Paid subscriptions require a valid payment method. We accept major credit cards (Visa, Mastercard, American Express, Discover) and debit cards, as well as PayPal where available. Payment processing is handled by our third-party payment processor, <strong>Stripe, Inc.</strong>, which is subject to its own terms of service and privacy policy. QRHOOK does not store your full credit card number on our servers.
+      </p>
+
+      <p class="sub-heading">Billing Cycle &amp; Auto-Renewal</p>
+      <p>
+        Monthly subscriptions are billed on the same calendar day of each month as the original subscription date. Annual subscriptions are billed annually on the subscription anniversary date. Subscriptions automatically renew unless you cancel before the renewal date. By subscribing, you authorize us to charge your payment method on each renewal date for the applicable subscription fee.
+      </p>
+
+      <table class="tos-table">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Monthly Billing</th>
+            <th>Annual Billing (per mo)</th>
+            <th>Annual Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Starter (Free)</strong></td>
+            <td>$0.00</td>
+            <td>$0.00</td>
+            <td>$0.00</td>
+          </tr>
+          <tr>
+            <td><strong>Pro</strong></td>
+            <td>$14.00 / mo</td>
+            <td>$11.00 / mo</td>
+            <td>$132.00 / yr</td>
+          </tr>
+          <tr>
+            <td><strong>Enterprise</strong></td>
+            <td>$39.00 / mo</td>
+            <td>$31.00 / mo</td>
+            <td>$372.00 / yr</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="sub-heading">Taxes</p>
+      <p>
+        All prices are listed in US dollars (USD) and exclude applicable taxes. You are responsible for all taxes, levies, or duties imposed by taxing authorities in connection with your subscription, excluding taxes on our net income. Where required by law, we will collect and remit applicable taxes, and the tax amount will be clearly displayed at checkout prior to purchase confirmation.
+      </p>
+
+      <p class="sub-heading">Failed Payments</p>
+      <p>
+        If a payment fails, we will notify you via email and attempt to re-charge your payment method up to three (3) times within a 7-day grace period. If payment continues to fail after all retry attempts, your account will be automatically downgraded to the Free plan. Your QR codes and data will be retained for 30 days, during which you may update your payment method and reactivate your subscription to restore full access without data loss.
+      </p>
+
+      <p class="sub-heading">Price Changes</p>
+      <p>
+        We reserve the right to change our subscription prices at any time. We will provide at least <strong>30 days' advance written notice</strong> of any price increase via email to the address associated with your account. Continued use of the Service after the price change takes effect constitutes your acceptance of the new pricing. If you do not agree to the new pricing, you may cancel your subscription before the effective date of the price change without penalty.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 8: CANCELLATION & REFUNDS -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="cancellation">
+      <span class="section-number">Section 08</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#8617;&#65039;</div>
+        Cancellation &amp; Refunds
+      </h2>
+
+      <p class="sub-heading">How to Cancel</p>
+      <p>
+        You may cancel your subscription at any time by: (a) accessing the <strong>Billing</strong> section of your account dashboard and clicking "Cancel Subscription"; or (b) contacting our support team at <a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a>. Cancellation requests submitted via email will be processed within 2 business days of receipt.
+      </p>
+      <p>
+        Upon cancellation, your subscription will remain active until the end of the current paid billing period. After expiration, your account will automatically revert to the Free plan. Your QR codes and data will be retained subject to free plan limitations.
+      </p>
+
+      <p class="sub-heading">Refund Policy</p>
+      <ul>
+        <li><strong>Monthly Plans &mdash; 7-Day Guarantee:</strong> We offer a <strong>7-day money-back guarantee</strong> for first-time subscribers to the Pro or Enterprise monthly plan. Refund requests must be submitted within 7 days of the initial purchase date by emailing <a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a>. After 7 days, monthly subscription charges are non-refundable.</li>
+        <li><strong>Annual Plans &mdash; 14-Day Guarantee:</strong> We offer a <strong>14-day money-back guarantee</strong> for first-time annual subscribers. Refund requests for annual plans must be submitted within 14 days of the annual billing date. After 14 days, annual subscription payments are non-refundable and non-transferable.</li>
+        <li><strong>Renewal Charges:</strong> Automatic renewal charges are non-refundable. To avoid a renewal charge, cancel your subscription at least 24 hours before the renewal date.</li>
+        <li><strong>Prorated Credits:</strong> Plan upgrade charges are prorated. Downgrade credits are applied as account balance toward future billing and are not issued as cash refunds.</li>
+      </ul>
+
+      <div class="info-box blue">
+        <span class="ib-icon" aria-hidden="true">&#8505;&#65039;</span>
+        <div class="ib-text">
+          <strong>Exceptions:</strong> We reserve the right to deny refund requests where we determine, in our sole discretion, that the Service was misused, the refund policy is being abused, or the account violated these Terms of Service. Accounts terminated for policy violations are not eligible for refunds of any subscription fees paid.
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 9: PRIVACY & DATA -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="privacy">
+      <span class="section-number">Section 09</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128272;</div>
+        Privacy &amp; Data
+      </h2>
+      <p>
+        Your privacy is important to us. Our collection, use, and disclosure of personal information in connection with the Service is governed by our <a href="privacy-policy.html" class="inline-link">Privacy Policy</a>, which is incorporated into these Terms by reference. By using the Service, you consent to our data practices as described therein.
+      </p>
+
+      <p class="sub-heading">Scan Analytics Data</p>
+      <p>
+        When someone scans a QR code you create through QRHOOK, we collect analytics data associated with that scan event, including but not limited to: timestamp, approximate geographic location (country/city level, derived from IP address), device type, operating system, browser type, and referral source. This data is attributed to your account and displayed in your analytics dashboard. We do not sell individual scan analytics data to third parties for advertising purposes.
+      </p>
+
+      <p class="sub-heading">Data Retention by Plan</p>
+      <ul>
+        <li><strong>Free Plan:</strong> Scan analytics data is retained for 7 days from the scan date.</li>
+        <li><strong>Pro Plan:</strong> Scan analytics data is retained for 90 days from the scan date.</li>
+        <li><strong>Enterprise Plan:</strong> Scan analytics data is retained for 2 years from the scan date.</li>
+        <li><strong>Account Data:</strong> Upon account deletion, personal data is permanently deleted within 30 days, except where retention is required by applicable law or regulation.</li>
+      </ul>
+
+      <p class="sub-heading">GDPR &amp; CCPA Compliance</p>
+      <p>
+        We are committed to compliance with applicable data protection regulations including the General Data Protection Regulation (GDPR) for European Economic Area (EEA) residents and the California Consumer Privacy Act (CCPA) for California residents. Data Processing Agreements (DPAs) are available to Enterprise customers upon request. For data subject access requests (DSARs), erasure requests, or DPA inquiries, please contact us at <a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a>.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 10: DISCLAIMERS -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="disclaimers">
+      <span class="section-number">Section 10</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#9888;&#65039;</div>
+        Disclaimers
+      </h2>
+      <p>
+        <strong>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.</strong> TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, QRHOOK SAAS INC. EXPRESSLY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO:
+      </p>
+      <ul>
+        <li>Any implied warranty of <strong>merchantability</strong>, fitness for a particular purpose, title, or non-infringement.</li>
+        <li>Any warranty that the Service will be <strong>uninterrupted, error-free, secure, or free of viruses</strong> or other harmful components.</li>
+        <li>Any warranty as to the <strong>accuracy, reliability, completeness, or timeliness</strong> of any content, data, or information available through or generated by the Service.</li>
+        <li>Any warranty that defects in the Service will be <strong>corrected</strong> or that the Service will meet your specific requirements or expectations.</li>
+        <li>Any warranty regarding the <strong>results that may be obtained</strong> from use of the Service, including marketing, engagement, or conversion outcomes from QR code campaigns.</li>
+      </ul>
+
+      <p class="sub-heading">Third-Party Services &amp; Links</p>
+      <p>
+        The Service may contain links to, or integrations with, third-party websites, applications, or services. QRHOOK SaaS Inc. does not endorse, control, or assume any responsibility for the content, privacy policies, practices, or availability of any third-party services. You access third-party services at your own risk and subject to their own terms and conditions.
+      </p>
+
+      <p class="sub-heading">QR Code Scan Compatibility</p>
+      <p>
+        We do not guarantee that any QR code generated through the Service will be scannable by all QR code reader applications or devices. Scan compatibility depends on variables outside our control including printer resolution, ink contrast, placement surface, camera quality, and ambient lighting. Users are encouraged to thoroughly test QR codes before large-scale deployment or print production.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 11: LIMITATION OF LIABILITY -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="liability">
+      <span class="section-number">Section 11</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#9878;&#65039;</div>
+        Limitation of Liability
+      </h2>
+      <p>
+        <strong>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL QRHOOK SAAS INC., ITS DIRECTORS, OFFICERS, EMPLOYEES, AGENTS, CONTRACTORS, SUPPLIERS, OR LICENSORS BE LIABLE FOR ANY:</strong>
+      </p>
+      <ul>
+        <li>Indirect, incidental, special, exemplary, consequential, or punitive damages of any kind.</li>
+        <li>Loss of profits, revenue, data, goodwill, business opportunities, or anticipated savings.</li>
+        <li>Cost of procurement of substitute services or goods.</li>
+        <li>Business interruption or loss of business arising from use of or inability to use the Service.</li>
+        <li>Damages arising from unauthorized access to or alteration of your data or transmissions.</li>
+        <li>Damages arising from the conduct or content of any third party using the Service.</li>
+      </ul>
+      <p>
+        <strong>REGARDLESS OF THE THEORY OF LIABILITY</strong> (WHETHER CONTRACT, TORT INCLUDING NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE), AND EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+      </p>
+
+      <div class="info-box amber">
+        <span class="ib-icon" aria-hidden="true">&#9888;&#65039;</span>
+        <div class="ib-text">
+          <strong>Aggregate Liability Cap:</strong> Our total aggregate liability to you for all claims arising out of or relating to the Service or these Terms shall not exceed the greater of: <strong>(a) the total amount you paid to QRHOOK SaaS Inc. in the twelve (12) months immediately preceding the event giving rise to the claim</strong>, or <strong>(b) one hundred US dollars ($100.00)</strong>. Some jurisdictions do not allow the exclusion or limitation of certain warranties or liability, so some limitations above may not apply to you.
+        </div>
+      </div>
+
+      <p>
+        The limitations of liability in this section reflect a reasonable and fair allocation of risk between the parties and are a fundamental element of the basis of the bargain between QRHOOK SaaS Inc. and you. The Service would not be provided without such limitations. These limitations will apply even if any limited remedy fails of its essential purpose.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 12: INDEMNIFICATION -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="indemnification">
+      <span class="section-number">Section 12</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128737;&#65039;</div>
+        Indemnification
+      </h2>
+      <p>
+        You agree to defend, indemnify, and hold harmless QRHOOK SaaS Inc. and its officers, directors, employees, agents, licensors, successors, and assigns from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees and court costs) arising out of or in connection with:
+      </p>
+      <ul>
+        <li>Your use of or access to the Service, including any QR codes you create, deploy, or distribute through the platform.</li>
+        <li>Your violation of any provision of these Terms or any applicable law, regulation, or third-party right.</li>
+        <li>Your User Content, including any claim that your User Content infringes, misappropriates, or violates any third-party intellectual property rights, privacy rights, or other proprietary rights.</li>
+        <li>Your fraudulent, abusive, or illegal use of the Service.</li>
+        <li>Any claims by end users or third parties who interact with QR codes or landing pages you create through the Service.</li>
+      </ul>
+      <p>
+        We reserve the right to assume exclusive control of the defense of any matter subject to indemnification by you, at your expense. You agree to cooperate fully with us in asserting any available defenses and to not settle any such matter without our prior written consent.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 13: GOVERNING LAW -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="governing">
+      <span class="section-number">Section 13</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#127963;&#65039;</div>
+        Governing Law &amp; Dispute Resolution
+      </h2>
+
+      <p class="sub-heading">Governing Law</p>
+      <p>
+        These Terms and any dispute or claim arising out of or in connection with them or their subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with the laws of the <strong>State of Delaware, United States of America</strong>, without regard to its conflict of law provisions or choice-of-law rules.
+      </p>
+
+      <p class="sub-heading">Informal Resolution</p>
+      <p>
+        Before initiating any formal dispute resolution proceeding, you agree to first contact us at <a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a> and provide a written description of the dispute, your desired resolution, and your contact information. Both parties agree to attempt to resolve the dispute through good-faith negotiation for a period of <strong>thirty (30) days</strong> after delivery of such notice.
+      </p>
+
+      <p class="sub-heading">Binding Arbitration</p>
+      <p>
+        If the dispute is not resolved informally within 30 days, you agree that any unresolved dispute, controversy, or claim arising out of or relating to these Terms or the Service shall be finally settled by <strong>binding arbitration</strong> administered by the <strong>American Arbitration Association (AAA)</strong> under its Commercial Arbitration Rules, as amended from time to time. The arbitration shall take place in <strong>Wilmington, Delaware</strong> (or virtually by mutual written agreement). The arbitrator's award shall be final and binding and may be entered as a judgment in any court of competent jurisdiction.
+      </p>
+
+      <p class="sub-heading">Class Action Waiver</p>
+      <p>
+        <strong>YOU AND QRHOOK SAAS INC. AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN YOUR OR ITS INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE, CONSOLIDATED, PRIVATE ATTORNEY GENERAL, OR REPRESENTATIVE PROCEEDING.</strong> If this class action waiver is found to be unenforceable, then the binding arbitration provision above shall be null and void with respect to that dispute.
+      </p>
+
+      <p class="sub-heading">Exceptions to Arbitration</p>
+      <p>
+        Either party may seek emergency injunctive or other equitable relief from a court of competent jurisdiction to prevent irreparable harm pending the outcome of arbitration. Either party may also bring individual claims in small claims court if the dispute qualifies under that court's jurisdictional requirements and procedures.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 14: CHANGES TO TERMS -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="changes">
+      <span class="section-number">Section 14</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#128260;</div>
+        Changes to Terms
+      </h2>
+      <p>
+        QRHOOK SaaS Inc. reserves the right to modify, amend, or update these Terms at any time at our sole discretion. We will notify you of material changes by:
+      </p>
+      <ul>
+        <li>Sending an email notification to the address associated with your account at least <strong>14 days before</strong> the changes take effect for existing subscribers.</li>
+        <li>Posting a prominent notice in the QRHOOK dashboard or application interface.</li>
+        <li>Updating the "Last Updated" date displayed at the top of this page.</li>
+      </ul>
+      <p>
+        For material changes that significantly affect your rights or obligations, we will provide at least <strong>30 days' advance notice</strong>. Your continued use of the Service after the effective date of any updated Terms constitutes your acceptance of the revised Terms. If you do not agree to the updated Terms, you must stop using the Service and cancel your subscription before the effective date.
+      </p>
+
+      <p class="sub-heading">Severability</p>
+      <p>
+        If any provision of these Terms is found to be unenforceable or invalid under applicable law by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining Terms shall otherwise remain in full force and effect and continue to be enforceable.
+      </p>
+
+      <p class="sub-heading">Entire Agreement</p>
+      <p>
+        These Terms, together with our Privacy Policy and any other legal notices or agreements published by us on the Service, constitute the entire agreement between you and QRHOOK SaaS Inc. with respect to the Service and supersede all prior or contemporaneous communications, proposals, representations, and agreements, whether oral or written, relating to such subject matter.
+      </p>
+
+      <p class="sub-heading">Waiver</p>
+      <p>
+        Our failure to enforce any right or provision of these Terms shall not constitute a waiver of such right or provision. Any waiver of any provision of these Terms will be effective only if in writing and signed by an authorized representative of QRHOOK SaaS Inc.
+      </p>
+
+      <p class="sub-heading">Assignment</p>
+      <p>
+        You may not assign or transfer these Terms or any rights or obligations hereunder, by operation of law or otherwise, without QRHOOK's prior written consent. QRHOOK may assign these Terms in connection with a merger, acquisition, sale of assets, or other similar transaction without notice to you. These Terms shall be binding upon and inure to the benefit of the parties and their permitted successors and assigns.
+      </p>
+    </section>
+
+    <!-- ────────────────────────────────────────────────────── -->
+    <!-- SECTION 15: CONTACT US -->
+    <!-- ────────────────────────────────────────────────────── -->
+    <section class="tos-section" id="contact">
+      <span class="section-number">Section 15</span>
+      <h2>
+        <div class="section-icon" aria-hidden="true">&#9993;&#65039;</div>
+        Contact Us
+      </h2>
+      <p>
+        If you have any questions, concerns, clarifications, or requests regarding these Terms of Service, our legal team is available to assist. We aim to respond to all legal and billing inquiries within <strong>3 business days</strong>.
+      </p>
+
+      <table class="tos-table" style="margin-top:20px;">
+        <thead>
+          <tr>
+            <th>Contact Type</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>General &amp; Legal Inquiries</strong></td>
+            <td><a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a></td>
+          </tr>
+          <tr>
+            <td><strong>Billing &amp; Subscription</strong></td>
+            <td><a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a></td>
+          </tr>
+          <tr>
+            <td><strong>Abuse &amp; DMCA Reports</strong></td>
+            <td><a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a></td>
+          </tr>
+          <tr>
+            <td><strong>Data Privacy / DPO</strong></td>
+            <td><a href="mailto:support@qrhook.io" class="inline-link">support@qrhook.io</a></td>
+          </tr>
+          <tr>
+            <td><strong>Company Name</strong></td>
+            <td>QRHOOK SaaS Inc.</td>
+          </tr>
+          <tr>
+            <td><strong>Jurisdiction</strong></td>
+            <td>Incorporated in the State of Delaware, USA</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── Contact CTA Card ── -->
+    <div class="contact-card">
+      <div style="font-size:2.5rem; margin-bottom:12px;" aria-hidden="true">&#128172;</div>
+      <h3>Have Questions About These Terms?</h3>
+      <p>Our team is here to help. Reach out anytime and we'll get back to you promptly.</p>
+      <a href="mailto:support@qrhook.io" class="email-link" aria-label="Email QRHOOK support">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        support@qrhook.io
+      </a>
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer>
+      <div class="footer-logo">
+        <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ftlg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4FACFE"/>
+              <stop offset="100%" stop-color="#00F2FE"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="16" height="16" rx="3" stroke="url(#ftlg)" stroke-width="2" fill="none"/>
+          <rect x="4" y="4" width="10" height="10" rx="1.5" fill="url(#ftlg)" opacity="0.85"/>
+          <rect x="23" y="1" width="16" height="16" rx="3" stroke="url(#ftlg)" stroke-width="2" fill="none"/>
+          <rect x="26" y="4" width="10" height="10" rx="1.5" fill="url(#ftlg)" opacity="0.85"/>
+          <rect x="1" y="23" width="16" height="16" rx="3" stroke="url(#ftlg)" stroke-width="2" fill="none"/>
+          <rect x="4" y="26" width="10" height="10" rx="1.5" fill="url(#ftlg)" opacity="0.85"/>
+          <rect x="23" y="23" width="5" height="5" rx="1" fill="url(#ftlg)" opacity="0.7"/>
+          <rect x="30" y="23" width="5" height="5" rx="1" fill="url(#ftlg)" opacity="0.9"/>
+          <rect x="23" y="30" width="5" height="5" rx="1" fill="url(#ftlg)" opacity="0.9"/>
+          <rect x="30" y="30" width="5" height="5" rx="1" fill="url(#ftlg)" opacity="0.6"/>
+        </svg>
+        <span class="footer-wordmark">QRHOOK</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="terms-of-service.html" aria-current="page">Terms of Service</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="mailto:support@qrhook.io">Contact</a>
+      </div>
+
+      <p class="footer-copy">
+        &copy; 2026 QRHOOK SaaS Inc. All rights reserved. &nbsp;&middot;&nbsp; Incorporated in Delaware, USA
+      </p>
+    </footer>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- Scroll-spy script for table of contents -->
+  <script>
+    (function(){
+      var sections = document.querySelectorAll('.tos-section[id]');
+      var links    = document.querySelectorAll('.quick-nav a');
+
+      if(!sections.length || !links.length) return;
+
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            var id = entry.target.getAttribute('id');
+            links.forEach(function(link){
+              var isActive = link.getAttribute('href') === '#' + id;
+              link.style.color      = isActive ? '#4FACFE' : '';
+              link.style.fontWeight = isActive ? '600' : '';
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+
+      sections.forEach(function(s){ observer.observe(s); });
+    })();
+  </script>
+
+</body>
+</html>
